@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bdxstf10op0oc"]
+
+[ext_resource type="Script" uid="uid://do6toobsgi6g0" path="res://Script/time_pointer.gd" id="1_lojd3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_trsfl"]
+radius = 128.0
+
+[node name="TimePointer" type="CharacterBody2D" unique_id=939794208]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_lojd3")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2114481848]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1372902922]
+shape = SubResource("CircleShape2D_trsfl")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
